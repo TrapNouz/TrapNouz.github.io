@@ -162,7 +162,8 @@
   })
     .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
     .then((data) => {
-      const repos = data.filter((r) => !r.fork && !r.private);
+      // Hide forks and this site's own repo so real projects lead the grid.
+      const repos = data.filter((r) => !r.fork && !r.private && r.name.toLowerCase() !== `${USER.toLowerCase()}.github.io`);
       render(repos.length ? repos : FALLBACK);
     })
     .catch(() => render(FALLBACK));
