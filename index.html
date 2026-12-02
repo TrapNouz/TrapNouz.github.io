@@ -57,7 +57,15 @@
         <p class="eyebrow">Public repositories</p>
         <h2>Every project.<br><span class="dim">Out in the open.</span></h2>
       </header>
-      <div class="grid" id="repoGrid" aria-live="polite"></div>
+      <div class="search reveal" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects by name, description or language">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button>
+      </div>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      <div class="grid" id="repoGrid"></div>
+      <p class="empty" id="emptyState" hidden>No projects match “<span id="emptyQuery"></span>”.</p>
     </section>
 
     <!-- Numbers -->

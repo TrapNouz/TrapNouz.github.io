@@ -85,7 +85,7 @@
     return i - 1 < halves ? "wide" : "";
   };
 
-  const render = (repos) => {
+  const renderGrid = (repos) => {
     grid.innerHTML = repos.map((r, i) => {
       const accent = LANG_COLORS[r.language] || DEFAULT_ACCENT;
       const desc = r.description ? esc(r.description) : "No description yet.";
@@ -109,7 +109,53 @@
     }).join("");
     observeReveals();
     bindTilt();
+  };
+
+  /* ---------- Search ---------- */
+  let allRepos = [];
+  const searchBox = $(".search");
+  const input = $("#search");
+  const statusEl = $("#searchStatus");
+  const emptyEl = $("#emptyState");
+
+  const plural = (n) => `${n} project${n === 1 ? "" : "s"}`;
+
+  const applySearch = () => {
+    const q = input.value.trim().toLowerCase();
+    searchBox.classList.toggle("has-value", input.value.length > 0);
+    const terms = q.split(/\s+/).filter(Boolean);
+    const list = terms.length
+      ? allRepos.filter((r) => {
+          const hay = `${r.name} ${r.description || ""} ${r.language || ""}`.toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        })
+      : allRepos;
+    renderGrid(list);
+    emptyEl.hidden = list.length > 0;
+    $("#emptyQuery").textContent = input.value.trim();
+    statusEl.textContent = terms.length ? `${list.length} of ${plural(allRepos.length)}` : plural(allRepos.length);
+  };
+
+  let searchTimer;
+  input.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(applySearch, 120); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { input.value = ""; applySearch(); input.blur(); }
+  });
+  $("#searchClear").addEventListener("click", () => { input.value = ""; applySearch(); input.focus(); });
+  // Press "/" anywhere to jump to search.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    e.preventDefault();
+    input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    input.focus({ preventScroll: true });
+  });
+
+  const render = (repos) => {
+    allRepos = repos;
     setStats(repos);
+    applySearch();
   };
 
   /* ---------- Card spotlight + subtle 3D tilt ---------- */
