@@ -3,97 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrapNouz — Projects</title>
-  <meta name="description" content="Public projects by TrapNouz on GitHub.">
-  <meta name="theme-color" content="#000000">
+  <title>TrapNouz's projects</title>
+  <meta name="description" content="Swift apps, a Fabric zombie mod and a NixOS setup by TrapNouz. Search the projects and open them on GitHub.">
+  <meta name="theme-color" content="#120B1F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="aurora" aria-hidden="true">
-    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
+  <div class="wallpaper" aria-hidden="true">
+    <span class="w1"></span><span class="w2"></span><span class="w3"></span><span class="w4"></span>
   </div>
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#top" class="nav-logo">TrapNouz</a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#numbers">Numbers</a>
-        <a href="https://github.com/TrapNouz" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
-      </div>
-    </div>
-  </nav>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <p class="eyebrow reveal-load" style="--d:0">@TrapNouz</p>
-      <h1 class="hero-title">
-        <span class="word" style="--d:1">Built</span>
-        <span class="word" style="--d:2">different.</span>
-      </h1>
-      <p class="hero-sub reveal-load" style="--d:4">
-        Games, apps and systems — made from scratch, shipped in public.
+  <header class="bar">
+    <a class="bar-name" href="https://github.com/TrapNouz" target="_blank" rel="noopener">TrapNouz</a>
+    <a class="bar-link" href="https://github.com/TrapNouz" target="_blank" rel="noopener">GitHub profile</a>
+  </header>
+
+  <main class="stage">
+    <h1 class="name" aria-label="TrapNouz">TrapNouz</h1>
+
+    <section class="window" aria-label="Projects">
+      <div class="query">
+        <svg class="query-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="search" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list"
+               placeholder="Search my Swift apps, Fabric mod and NixOS setup" aria-label="Search projects by name, description or language" autocomplete="off" spellcheck="false">
+        <button class="query-clear" id="clear" type="button" aria-label="Clear search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.3 4.3a1 1 0 0 1 1.4 0L8 6.6l2.3-2.3a1 1 0 1 1 1.4 1.4L9.4 8l2.3 2.3a1 1 0 0 1-1.4 1.4L8 9.4l-2.3 2.3a1 1 0 0 1-1.4-1.4L6.6 8 4.3 5.7a1 1 0 0 1 0-1.4Z"/></svg>
+        </button>
+      </div>
+
+      <div class="panes">
+        <div class="list-pane">
+          <p class="group"><span>Projects</span><span id="count"></span></p>
+          <ul class="results" id="results" role="listbox" aria-label="Projects">
+            <li class="highlight" aria-hidden="true" role="presentation"></li>
+          </ul>
+          <p class="empty" id="empty" hidden></p>
+        </div>
+        <article class="preview" id="preview" aria-live="polite"></article>
+      </div>
+
+      <p class="keys" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> choose</span>
+        <span><kbd>Enter</kbd> open on GitHub</span>
+        <span><kbd>/</kbd> search</span>
       </p>
-      <div class="hero-actions reveal-load" style="--d:5">
-        <a href="#work" class="btn btn-primary">See the work</a>
-        <a href="https://github.com/TrapNouz" target="_blank" rel="noopener" class="btn btn-link">Follow on GitHub <span aria-hidden="true">›</span></a>
-      </div>
-      <div class="scroll-hint reveal-load" style="--d:7" aria-hidden="true"><span></span></div>
-    </section>
-
-    <!-- Scroll-linked statement -->
-    <section class="statement" id="statement">
-      <div class="statement-sticky">
-        <p class="statement-text" id="statementText">
-          The value of your self is worth more than the value of money.
-        </p>
-      </div>
-    </section>
-
-    <!-- Repos -->
-    <section class="work" id="work">
-      <header class="section-head reveal">
-        <p class="eyebrow">Public repositories</p>
-        <h2>Every project.<br><span class="dim">Out in the open.</span></h2>
-      </header>
-      <div class="search reveal" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-        <input id="search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects by name, description or language">
-        <kbd class="search-key" aria-hidden="true">/</kbd>
-        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button>
-      </div>
-      <p class="search-status" id="searchStatus" aria-live="polite"></p>
-      <div class="grid" id="repoGrid"></div>
-      <p class="empty" id="emptyState" hidden>No projects match “<span id="emptyQuery"></span>”.</p>
-    </section>
-
-    <!-- Numbers -->
-    <section class="numbers" id="numbers">
-      <div class="stat reveal">
-        <span class="stat-num" data-count="repos">0</span>
-        <span class="stat-label">Public repos</span>
-      </div>
-      <div class="stat reveal" style="--d:1">
-        <span class="stat-num" data-count="languages">0</span>
-        <span class="stat-label">Languages</span>
-      </div>
-      <div class="stat reveal" style="--d:2">
-        <span class="stat-num" data-count="stars">0</span>
-        <span class="stat-label">Stars earned</span>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta reveal">
-      <h2>More is always<br><span class="gradient-text">on the way.</span></h2>
-      <a href="https://github.com/TrapNouz?tab=repositories" target="_blank" rel="noopener" class="btn btn-primary">Browse on GitHub</a>
     </section>
   </main>
 
-  <footer class="footer">
-    <span>© <span id="year"></span> TrapNouz</span>
-    <a href="https://github.com/TrapNouz" target="_blank" rel="noopener">github.com/TrapNouz</a>
+  <footer class="foot">
+    <p class="motto">“The value of your self is worth more than the value of money.”</p>
+    <p class="foot-meta">© <span id="year"></span> TrapNouz. Projects load live from <a href="https://github.com/TrapNouz?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
   </footer>
 
   <script src="main.js"></script>
