@@ -5,42 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TrapNouz's projects</title>
   <meta name="description" content="Open-source projects by TrapNouz: Windows and Mac apps, a Fabric zombie mod and a NixOS setup.">
-  <meta name="theme-color" content="#0f0a1c">
+  <meta name="theme-color" content="#0b0914">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Refraction map for the liquid glass bar (used by Chromium browsers only) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="11" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="3" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <div class="backdrop" aria-hidden="true">
-    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
   </div>
 
-  <div class="page">
-    <header class="head">
-      <h1 class="name">TrapNouz</h1>
-      <p class="lede">Apps, mods and setups I build in the open. Pick one to see the code.</p>
-      <div class="head-row">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-          <input id="search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects by name, description or language" aria-controls="repos">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
-        <a class="profile" href="https://github.com/TrapNouz" target="_blank" rel="noopener">GitHub profile</a>
-      </div>
-      <p class="count" id="count" aria-live="polite"></p>
+  <nav class="bar" id="bar" aria-label="Site">
+    <a class="bar-name" href="#top">TrapNouz</a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+      <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search projects by name, description or language" aria-controls="repos">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <a class="bar-link" href="https://github.com/TrapNouz" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+
+  <main class="page" id="top">
+    <header class="hero">
+      <h1>TrapNouz</h1>
+      <p>Apps, mods and setups I build in the open. Pick one to see the code.</p>
     </header>
 
-    <main>
-      <ul class="repos" id="repos" aria-label="Projects"></ul>
-      <p class="empty" id="empty" hidden></p>
-    </main>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="repos" id="repos" aria-label="Projects"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </main>
 
-    <footer class="foot">
-      <p>“The value of your self is worth more than the value of money.”</p>
-      <p class="foot-small">© <span id="year"></span> TrapNouz</p>
-    </footer>
-  </div>
+  <footer class="foot">
+    <p>"The value of your self is worth more than the value of money."</p>
+    <p class="foot-small">© <span id="year"></span> TrapNouz</p>
+  </footer>
 
   <script src="main.js"></script>
 </body>
