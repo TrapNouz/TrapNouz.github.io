@@ -4,59 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TrapNouz's projects</title>
-  <meta name="description" content="Swift apps, a Fabric zombie mod and a NixOS setup by TrapNouz. Search the projects and open them on GitHub.">
-  <meta name="theme-color" content="#120B1F">
+  <meta name="description" content="Open-source projects by TrapNouz: Windows and Mac apps, a Fabric zombie mod and a NixOS setup.">
+  <meta name="theme-color" content="#0f0a1c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="wallpaper" aria-hidden="true">
-    <span class="w1"></span><span class="w2"></span><span class="w3"></span><span class="w4"></span>
+  <div class="backdrop" aria-hidden="true">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
   </div>
 
-  <header class="bar">
-    <a class="bar-name" href="https://github.com/TrapNouz" target="_blank" rel="noopener">TrapNouz</a>
-    <a class="bar-link" href="https://github.com/TrapNouz" target="_blank" rel="noopener">GitHub profile</a>
-  </header>
-
-  <main class="stage">
-    <h1 class="name" aria-label="TrapNouz">TrapNouz</h1>
-
-    <section class="window" aria-label="Projects">
-      <div class="query">
-        <svg class="query-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
-        <input id="search" type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list"
-               placeholder="Search my Swift apps, Fabric mod and NixOS setup" aria-label="Search projects by name, description or language" autocomplete="off" spellcheck="false">
-        <button class="query-clear" id="clear" type="button" aria-label="Clear search">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.3 4.3a1 1 0 0 1 1.4 0L8 6.6l2.3-2.3a1 1 0 1 1 1.4 1.4L9.4 8l2.3 2.3a1 1 0 0 1-1.4 1.4L8 9.4l-2.3 2.3a1 1 0 0 1-1.4-1.4L6.6 8 4.3 5.7a1 1 0 0 1 0-1.4Z"/></svg>
-        </button>
+  <div class="page">
+    <header class="head">
+      <h1 class="name">TrapNouz</h1>
+      <p class="lede">Apps, mods and setups I build in the open. Pick one to see the code.</p>
+      <div class="head-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.05l4.25 4.24a1 1 0 0 1-1.42 1.42l-4.24-4.25A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input id="search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects by name, description or language" aria-controls="repos">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <a class="profile" href="https://github.com/TrapNouz" target="_blank" rel="noopener">GitHub profile</a>
       </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </header>
 
-      <div class="panes">
-        <div class="list-pane">
-          <p class="group"><span>Projects</span><span id="count"></span></p>
-          <ul class="results" id="results" role="listbox" aria-label="Projects">
-            <li class="highlight" aria-hidden="true" role="presentation"></li>
-          </ul>
-          <p class="empty" id="empty" hidden></p>
-        </div>
-        <article class="preview" id="preview" aria-live="polite"></article>
-      </div>
+    <main>
+      <ul class="repos" id="repos" aria-label="Projects"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </main>
 
-      <p class="keys" aria-hidden="true">
-        <span><kbd>↑</kbd><kbd>↓</kbd> choose</span>
-        <span><kbd>Enter</kbd> open on GitHub</span>
-        <span><kbd>/</kbd> search</span>
-      </p>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <p class="motto">“The value of your self is worth more than the value of money.”</p>
-    <p class="foot-meta">© <span id="year"></span> TrapNouz. Projects load live from <a href="https://github.com/TrapNouz?tab=repositories" target="_blank" rel="noopener">GitHub</a>.</p>
-  </footer>
+    <footer class="foot">
+      <p>“The value of your self is worth more than the value of money.”</p>
+      <p class="foot-small">© <span id="year"></span> TrapNouz</p>
+    </footer>
+  </div>
 
   <script src="main.js"></script>
 </body>
